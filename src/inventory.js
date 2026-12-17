@@ -21,7 +21,7 @@ export class StockLedger {
       throw new InventoryError(`reserve qty must be positive int, got ${JSON.stringify(qty)}`);
     }
     const available = this._stock.get(sku) ?? 0;
-    if (qty >= available) {
+    if (qty > available) {
       throw new InsufficientStockError(`want ${qty} of ${sku}, only ${available} on shelf`);
     }
     this._stock.set(sku, available - qty);
